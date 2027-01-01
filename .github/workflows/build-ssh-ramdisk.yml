@@ -226,10 +226,9 @@ jobs:
           if try_build; then
             echo "[+] Build succeeded"
           else
-            echo "[!] Retrying with alternate iBoot patcher (-y 1 / -y 2)"
-            ALT='1'; grep -q -- '-y 1' build.log && ALT='2'
-            if try_build -y "$ALT"; then
-              echo "[+] Build succeeded with -y $ALT"
+            echo "[!] Retrying with alternate iBoot patcher (kairos -y 1)"
+            if try_build -y 1; then
+              echo "[+] Build succeeded with -y 1"
             else
               echo "Upstream build reported an error; aborting."
               exit 1
@@ -344,6 +343,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
           git add -f ramdisk_manifest.json manifest.txt
           git diff --cached --quiet && exit 0
           git commit -m "Update SSH Ramdisk manifest (run ${{ github.run_id }})"
