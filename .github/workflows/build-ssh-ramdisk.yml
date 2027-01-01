@@ -241,26 +241,91 @@ jobs:
     needs: [prepare, build]
     if: always() && needs.build.result != 'cancelled'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
     steps:
+      - name: Checkout repository for manifest commit
+        uses: actions/checkout@v4
       - name: Download all ramdisk artifacts
         uses: actions/download-artifact@v4
         with:
           pattern: sshrd-*
           path: dist
           merge-multiple: false
-      - name: Create archive
+
+      - name: Group archives by product (keep each release asset < 2GB)
         run: |
-          if [ ! -d dist ]; then echo "No ramdisk artifacts to package"; exit 0; fi
-          cd dist
-          find . -maxdepth 2 -type f -printf '%p %s bytes\n' | sort > ../manifest.txt
-          cd ..
-          zip -q -r A7-A11-SSH-Ramdisk.zip dist manifest.txt
-          ls -lh A7-A11-SSH-Ramdisk.zip
-      - name: Upload combined archive
-        uses: actions/upload-artifact@v4
-        with:
-          name: A7-A11-SSH-Ramdisk
-          path: |
-            A7-A11-SSH-Ramdisk.zip
-            manifest.txt
-          retention-days: 90
+          python3 - <<'PY'
+          import collections, json, os, re, zipfile
+          root = 'dist'
+          if not os.path.isdir(root):
+              raise SystemExit('No ramdisk artifacts to package')
+          groups = collections.defaultdict(list)
+          manifest = []
+          for art in sorted(os.listdir(root)):
+              m = re.fullmatch(r'sshrd-(.+?)-ios-([0-9.]+)', art)
+              if not m:
+                  continue
+              slug, ios = m.group(1), m.group(2)
+              folder = os.path.join(root, art)
+              if not os.path.isdir(folder):
+                  continue
+              files = sorted(f for f in os.listdir(folder) if os.path.isfile(os.path.join(folder, f)))
+              if not files:
+                  continue
+              groups[slug].append((ios, folder, files))
+              manifest.append({
+                  'product_slug': slug, 'ios': ios,
+                  'files': {f: os.path.getsize(os.path.join(folder, f)) for f in files},
+              })
+          os.makedirs('release_assets', exist_ok=True)
+          for slug, items in sorted(groups.items()):
+              out = os.path.join('release_assets', 'SSHRD_%s.zip' % slug)
+              with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+                  for ios, folder, files in items:
+                      for f in files:
+                          z.write(os.path.join(folder, f), '%s_%s/%s' % (slug.replace('-', ','), ios, f))
+              print('Built %s (%d versions, %.1f MB)' % (out, len(items), os.path.getsize(out) / 1048576))
+          with open('manifest.txt', 'w', encoding='utf-8') as f:
+              for e in sorted(manifest, key=lambda x: (x['product_slug'], x['ios'])):
+                  f.write('%s iOS %s: %s\n' % (e['product_slug'].replace('-', ','), e['ios'], ', '.join(e['files'])))
+          with open('ramdisk_manifest.json', 'w', encoding='utf-8') as f:
+              json.dump({'run_id': os.environ.get('GITHUB_RUN_ID'), 'count': len(manifest), 'items': manifest}, f, indent=2)
+          print('Total versions:', len(manifest))
+          PY
+
+      - name: Publish assets to repository Release (permanent)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: A7-A11-SSH-Ramdisk
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -e
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "A7-A11 SSH Ramdisk" \
+              --notes "Permanent SSH Ramdisk builds for A7-A11 checkm8 devices. Assets grouped by product; ramdisk_manifest.json lists every iOS version."
+          gh release upload "$TAG" release_assets/*.zip manifest.txt ramdisk_manifest.json \
+            --repo "$GITHUB_REPOSITORY" --clobber
+          echo "Published to https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
+
+      - name: Commit manifest into repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ramdisk_manifest.json manifest.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "Update SSH Ramdisk manifest (run ${{ github.run_id }})"
+          git push origin HEAD:${{ github.ref_name }}
+
+      - name: Remove temporary Actions artifacts (keep Release only)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --paginate --jq ".artifacts[] | select(.workflow_run.id == ${{ github.run_id }}) | .id" || true)
+          for id in $ids; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" >/dev/null || true
+          done
+          echo "Cleaned up $ids"
