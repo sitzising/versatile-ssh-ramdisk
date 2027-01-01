@@ -73,9 +73,14 @@ jobs:
           repo = os.environ['GITHUB_REPOSITORY']
           tag = os.environ['TAG']
           token = os.environ['GH_TOKEN']
+          req = urllib.request.Request(
+              'https://api.github.com/repos/%s/releases/tags/%s' % (repo, tag),
+              headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'User-Agent': 'Versatile-SSHRD'})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              release_id = json.loads(r.read().decode('utf-8'))['id']
           assets, page = [], 1
           while True:
-              url = 'https://api.github.com/repos/%s/releases/tags/%s/assets?per_page=100&page=%d' % (repo, tag, page)
+              url = 'https://api.github.com/repos/%s/releases/%s/assets?per_page=100&page=%d' % (repo, release_id, page)
               req = urllib.request.Request(url, headers={
                   'Authorization': 'Bearer ' + token,
                   'Accept': 'application/vnd.github+json',
