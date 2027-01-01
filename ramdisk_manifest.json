@@ -1,12 +1,61 @@
 {
   "release": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/tag/A7-A11-SSH-Ramdisk",
-  "count": 49,
+  "count": 180,
   "items": [
+    {
+      "product": "iPad4,1",
+      "ios": "12.5.3",
+      "asset": "SSHRD_iPad4-1_iOS_12.5.3.zip",
+      "size": 78216188,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-1_iOS_12.5.3.zip"
+    },
+    {
+      "product": "iPad4,2",
+      "ios": "12.5.3",
+      "asset": "SSHRD_iPad4-2_iOS_12.5.3.zip",
+      "size": 78217407,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-2_iOS_12.5.3.zip"
+    },
+    {
+      "product": "iPad4,3",
+      "ios": "12.5.3",
+      "asset": "SSHRD_iPad4-3_iOS_12.5.3.zip",
+      "size": 78216883,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-3_iOS_12.5.3.zip"
+    },
+    {
+      "product": "iPad4,4",
+      "ios": "12.5.3",
+      "asset": "SSHRD_iPad4-4_iOS_12.5.3.zip",
+      "size": 78220300,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-4_iOS_12.5.3.zip"
+    },
+    {
+      "product": "iPad4,4",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPad4-4_iOS_12.5.4.zip",
+      "size": 78238214,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-4_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPad4,4",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPad4-4_iOS_12.5.5.zip",
+      "size": 78237199,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-4_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPad4,4",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPad4-4_iOS_12.5.6.zip",
+      "size": 78226227,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-4_iOS_12.5.6.zip"
+    },
     {
       "product": "iPad4,4",
       "ios": "12.5.7",
       "asset": "SSHRD_iPad4-4_iOS_12.5.7.zip",
-      "size": 78827115,
+      "size": 78213842,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-4_iOS_12.5.7.zip"
     },
     {
@@ -18,9 +67,37 @@
     },
     {
       "product": "iPad4,5",
+      "ios": "12.5.3",
+      "asset": "SSHRD_iPad4-5_iOS_12.5.3.zip",
+      "size": 78220671,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-5_iOS_12.5.3.zip"
+    },
+    {
+      "product": "iPad4,5",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPad4-5_iOS_12.5.4.zip",
+      "size": 78238792,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-5_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPad4,5",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPad4-5_iOS_12.5.5.zip",
+      "size": 78237414,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-5_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPad4,5",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPad4-5_iOS_12.5.6.zip",
+      "size": 78227250,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-5_iOS_12.5.6.zip"
+    },
+    {
+      "product": "iPad4,5",
       "ios": "12.5.7",
       "asset": "SSHRD_iPad4-5_iOS_12.5.7.zip",
-      "size": 78827591,
+      "size": 78214381,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-5_iOS_12.5.7.zip"
     },
     {
@@ -32,9 +109,37 @@
     },
     {
       "product": "iPad4,6",
+      "ios": "12.5.3",
+      "asset": "SSHRD_iPad4-6_iOS_12.5.3.zip",
+      "size": 78221483,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-6_iOS_12.5.3.zip"
+    },
+    {
+      "product": "iPad4,6",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPad4-6_iOS_12.5.4.zip",
+      "size": 78239482,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-6_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPad4,6",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPad4-6_iOS_12.5.5.zip",
+      "size": 78237855,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-6_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPad4,6",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPad4-6_iOS_12.5.6.zip",
+      "size": 78226671,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-6_iOS_12.5.6.zip"
+    },
+    {
+      "product": "iPad4,6",
       "ios": "12.5.7",
       "asset": "SSHRD_iPad4-6_iOS_12.5.7.zip",
-      "size": 78827597,
+      "size": 78214286,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-6_iOS_12.5.7.zip"
     },
     {
@@ -46,9 +151,37 @@
     },
     {
       "product": "iPad4,7",
+      "ios": "12.5.3",
+      "asset": "SSHRD_iPad4-7_iOS_12.5.3.zip",
+      "size": 78458521,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-7_iOS_12.5.3.zip"
+    },
+    {
+      "product": "iPad4,7",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPad4-7_iOS_12.5.4.zip",
+      "size": 78476292,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-7_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPad4,7",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPad4-7_iOS_12.5.5.zip",
+      "size": 78476274,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-7_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPad4,7",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPad4-7_iOS_12.5.6.zip",
+      "size": 78463153,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-7_iOS_12.5.6.zip"
+    },
+    {
+      "product": "iPad4,7",
       "ios": "12.5.7",
       "asset": "SSHRD_iPad4-7_iOS_12.5.7.zip",
-      "size": 79064018,
+      "size": 78450566,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-7_iOS_12.5.7.zip"
     },
     {
@@ -60,9 +193,37 @@
     },
     {
       "product": "iPad4,8",
+      "ios": "12.5.3",
+      "asset": "SSHRD_iPad4-8_iOS_12.5.3.zip",
+      "size": 78458458,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-8_iOS_12.5.3.zip"
+    },
+    {
+      "product": "iPad4,8",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPad4-8_iOS_12.5.4.zip",
+      "size": 78476904,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-8_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPad4,8",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPad4-8_iOS_12.5.5.zip",
+      "size": 78475669,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-8_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPad4,8",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPad4-8_iOS_12.5.6.zip",
+      "size": 78463528,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-8_iOS_12.5.6.zip"
+    },
+    {
+      "product": "iPad4,8",
       "ios": "12.5.7",
       "asset": "SSHRD_iPad4-8_iOS_12.5.7.zip",
-      "size": 79064559,
+      "size": 78451350,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-8_iOS_12.5.7.zip"
     },
     {
@@ -74,9 +235,37 @@
     },
     {
       "product": "iPad4,9",
+      "ios": "12.5.3",
+      "asset": "SSHRD_iPad4-9_iOS_12.5.3.zip",
+      "size": 78458718,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-9_iOS_12.5.3.zip"
+    },
+    {
+      "product": "iPad4,9",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPad4-9_iOS_12.5.4.zip",
+      "size": 78476898,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-9_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPad4,9",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPad4-9_iOS_12.5.5.zip",
+      "size": 78476729,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-9_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPad4,9",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPad4-9_iOS_12.5.6.zip",
+      "size": 78464140,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-9_iOS_12.5.6.zip"
+    },
+    {
+      "product": "iPad4,9",
       "ios": "12.5.7",
       "asset": "SSHRD_iPad4-9_iOS_12.5.7.zip",
-      "size": 79064612,
+      "size": 78451240,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad4-9_iOS_12.5.7.zip"
     },
     {
@@ -88,9 +277,37 @@
     },
     {
       "product": "iPad5,1",
+      "ios": "15.8.3",
+      "asset": "SSHRD_iPad5-1_iOS_15.8.3.zip",
+      "size": 106689303,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-1_iOS_15.8.3.zip"
+    },
+    {
+      "product": "iPad5,1",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPad5-1_iOS_15.8.4.zip",
+      "size": 106632312,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-1_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPad5,1",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPad5-1_iOS_15.8.5.zip",
+      "size": 106664326,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-1_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPad5,1",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPad5-1_iOS_15.8.6.zip",
+      "size": 106704883,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-1_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPad5,1",
       "ios": "15.8.7",
       "asset": "SSHRD_iPad5-1_iOS_15.8.7.zip",
-      "size": 106947122,
+      "size": 106610183,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-1_iOS_15.8.7.zip"
     },
     {
@@ -102,9 +319,30 @@
     },
     {
       "product": "iPad5,2",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPad5-2_iOS_15.8.4.zip",
+      "size": 106632436,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-2_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPad5,2",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPad5-2_iOS_15.8.5.zip",
+      "size": 106665189,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-2_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPad5,2",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPad5-2_iOS_15.8.6.zip",
+      "size": 106705388,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-2_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPad5,2",
       "ios": "15.8.7",
       "asset": "SSHRD_iPad5-2_iOS_15.8.7.zip",
-      "size": 106947835,
+      "size": 106610949,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-2_iOS_15.8.7.zip"
     },
     {
@@ -116,9 +354,30 @@
     },
     {
       "product": "iPad5,3",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPad5-3_iOS_15.8.4.zip",
+      "size": 107508251,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-3_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPad5,3",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPad5-3_iOS_15.8.5.zip",
+      "size": 107540994,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-3_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPad5,3",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPad5-3_iOS_15.8.6.zip",
+      "size": 107580986,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-3_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPad5,3",
       "ios": "15.8.7",
       "asset": "SSHRD_iPad5-3_iOS_15.8.7.zip",
-      "size": 107796768,
+      "size": 107486829,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-3_iOS_15.8.7.zip"
     },
     {
@@ -130,9 +389,30 @@
     },
     {
       "product": "iPad5,4",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPad5-4_iOS_15.8.4.zip",
+      "size": 107508947,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-4_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPad5,4",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPad5-4_iOS_15.8.5.zip",
+      "size": 107541735,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-4_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPad5,4",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPad5-4_iOS_15.8.6.zip",
+      "size": 107581740,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-4_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPad5,4",
       "ios": "15.8.7",
       "asset": "SSHRD_iPad5-4_iOS_15.8.7.zip",
-      "size": 107797457,
+      "size": 107487209,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-4_iOS_15.8.7.zip"
     },
     {
@@ -143,115 +423,311 @@
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad5-4_iOS_15.8.8.zip"
     },
     {
+      "product": "iPad6,11",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPad6-11_iOS_16.7.12.zip",
+      "size": 121000961,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-11_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPad6,11",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPad6-11_iOS_16.7.13.zip",
+      "size": 120999976,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-11_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPad6,11",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPad6-11_iOS_16.7.14.zip",
+      "size": 121000984,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-11_iOS_16.7.14.zip"
+    },
+    {
+      "product": "iPad6,11",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPad6-11_iOS_16.7.15.zip",
+      "size": 121013450,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-11_iOS_16.7.15.zip"
+    },
+    {
+      "product": "iPad6,11",
+      "ios": "16.7.16",
+      "asset": "SSHRD_iPad6-11_iOS_16.7.16.zip",
+      "size": 121013238,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-11_iOS_16.7.16.zip"
+    },
+    {
+      "product": "iPad6,3",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPad6-3_iOS_16.7.12.zip",
+      "size": 121482500,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-3_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPad6,3",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPad6-3_iOS_16.7.13.zip",
+      "size": 121482109,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-3_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPad6,3",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPad6-3_iOS_16.7.14.zip",
+      "size": 121481345,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-3_iOS_16.7.14.zip"
+    },
+    {
       "product": "iPad6,3",
       "ios": "16.7.15",
       "asset": "SSHRD_iPad6-3_iOS_16.7.15.zip",
-      "size": 123631606,
+      "size": 121497644,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-3_iOS_16.7.15.zip"
     },
     {
       "product": "iPad6,3",
       "ios": "16.7.16",
       "asset": "SSHRD_iPad6-3_iOS_16.7.16.zip",
-      "size": 123631715,
+      "size": 121498298,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-3_iOS_16.7.16.zip"
+    },
+    {
+      "product": "iPad6,4",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPad6-4_iOS_16.7.12.zip",
+      "size": 121483908,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-4_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPad6,4",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPad6-4_iOS_16.7.13.zip",
+      "size": 121483952,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-4_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPad6,4",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPad6-4_iOS_16.7.14.zip",
+      "size": 121483184,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-4_iOS_16.7.14.zip"
     },
     {
       "product": "iPad6,4",
       "ios": "16.7.15",
       "asset": "SSHRD_iPad6-4_iOS_16.7.15.zip",
-      "size": 123631420,
+      "size": 121498639,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-4_iOS_16.7.15.zip"
     },
     {
       "product": "iPad6,4",
       "ios": "16.7.16",
       "asset": "SSHRD_iPad6-4_iOS_16.7.16.zip",
-      "size": 123632194,
+      "size": 121497733,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-4_iOS_16.7.16.zip"
+    },
+    {
+      "product": "iPad6,7",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPad6-7_iOS_16.7.12.zip",
+      "size": 121184841,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-7_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPad6,7",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPad6-7_iOS_16.7.13.zip",
+      "size": 121185651,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-7_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPad6,7",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPad6-7_iOS_16.7.14.zip",
+      "size": 121185520,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-7_iOS_16.7.14.zip"
     },
     {
       "product": "iPad6,7",
       "ios": "16.7.15",
       "asset": "SSHRD_iPad6-7_iOS_16.7.15.zip",
-      "size": 123314758,
+      "size": 121180546,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-7_iOS_16.7.15.zip"
     },
     {
       "product": "iPad6,7",
       "ios": "16.7.16",
       "asset": "SSHRD_iPad6-7_iOS_16.7.16.zip",
-      "size": 123315425,
+      "size": 121181871,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-7_iOS_16.7.16.zip"
+    },
+    {
+      "product": "iPad6,8",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPad6-8_iOS_16.7.12.zip",
+      "size": 121185908,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-8_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPad6,8",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPad6-8_iOS_16.7.13.zip",
+      "size": 121187034,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-8_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPad6,8",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPad6-8_iOS_16.7.14.zip",
+      "size": 121184587,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-8_iOS_16.7.14.zip"
     },
     {
       "product": "iPad6,8",
       "ios": "16.7.15",
       "asset": "SSHRD_iPad6-8_iOS_16.7.15.zip",
-      "size": 123316123,
+      "size": 121181383,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-8_iOS_16.7.15.zip"
     },
     {
-      "product": "iPad6,8",
-      "ios": "16.7.16",
-      "asset": "SSHRD_iPad6-8_iOS_16.7.16.zip",
-      "size": 123316155,
-      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPad6-8_iOS_16.7.16.zip"
+      "product": "iPhone10,1",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPhone10-1_iOS_16.7.12.zip",
+      "size": 120802039,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-1_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPhone10,1",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPhone10-1_iOS_16.7.13.zip",
+      "size": 120803245,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-1_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPhone10,1",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPhone10-1_iOS_16.7.14.zip",
+      "size": 120802705,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-1_iOS_16.7.14.zip"
     },
     {
       "product": "iPhone10,1",
       "ios": "16.7.15",
       "asset": "SSHRD_iPhone10-1_iOS_16.7.15.zip",
-      "size": 122925979,
+      "size": 120800390,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-1_iOS_16.7.15.zip"
     },
     {
       "product": "iPhone10,1",
       "ios": "16.7.16",
       "asset": "SSHRD_iPhone10-1_iOS_16.7.16.zip",
-      "size": 122926022,
+      "size": 120801653,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-1_iOS_16.7.16.zip"
+    },
+    {
+      "product": "iPhone10,2",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPhone10-2_iOS_16.7.12.zip",
+      "size": 120801875,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-2_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPhone10,2",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPhone10-2_iOS_16.7.13.zip",
+      "size": 120802043,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-2_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPhone10,2",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPhone10-2_iOS_16.7.14.zip",
+      "size": 120803608,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-2_iOS_16.7.14.zip"
     },
     {
       "product": "iPhone10,2",
       "ios": "16.7.15",
       "asset": "SSHRD_iPhone10-2_iOS_16.7.15.zip",
-      "size": 122926794,
+      "size": 120801526,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-2_iOS_16.7.15.zip"
     },
     {
       "product": "iPhone10,2",
       "ios": "16.7.16",
       "asset": "SSHRD_iPhone10-2_iOS_16.7.16.zip",
-      "size": 122926227,
+      "size": 120802022,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-2_iOS_16.7.16.zip"
+    },
+    {
+      "product": "iPhone10,3",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPhone10-3_iOS_16.7.12.zip",
+      "size": 120847791,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-3_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPhone10,3",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPhone10-3_iOS_16.7.13.zip",
+      "size": 120847271,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-3_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPhone10,3",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPhone10-3_iOS_16.7.14.zip",
+      "size": 120848461,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-3_iOS_16.7.14.zip"
     },
     {
       "product": "iPhone10,3",
       "ios": "16.7.15",
       "asset": "SSHRD_iPhone10-3_iOS_16.7.15.zip",
-      "size": 122974398,
+      "size": 120848417,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-3_iOS_16.7.15.zip"
     },
     {
       "product": "iPhone10,3",
       "ios": "16.7.16",
       "asset": "SSHRD_iPhone10-3_iOS_16.7.16.zip",
-      "size": 122975107,
+      "size": 120849233,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-3_iOS_16.7.16.zip"
+    },
+    {
+      "product": "iPhone10,4",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPhone10-4_iOS_16.7.12.zip",
+      "size": 120803646,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-4_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPhone10,4",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPhone10-4_iOS_16.7.13.zip",
+      "size": 120802086,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-4_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPhone10,4",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPhone10-4_iOS_16.7.14.zip",
+      "size": 120802457,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-4_iOS_16.7.14.zip"
     },
     {
       "product": "iPhone10,4",
       "ios": "16.7.15",
       "asset": "SSHRD_iPhone10-4_iOS_16.7.15.zip",
-      "size": 122926626,
+      "size": 120803095,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-4_iOS_16.7.15.zip"
     },
     {
       "product": "iPhone10,4",
       "ios": "16.7.16",
       "asset": "SSHRD_iPhone10-4_iOS_16.7.16.zip",
-      "size": 122926991,
+      "size": 120803404,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-4_iOS_16.7.16.zip"
     },
     {
@@ -263,86 +739,527 @@
     },
     {
       "product": "iPhone10,5",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPhone10-5_iOS_16.7.12.zip",
+      "size": 120802518,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-5_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPhone10,5",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPhone10-5_iOS_16.7.13.zip",
+      "size": 120804150,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-5_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPhone10,5",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPhone10-5_iOS_16.7.14.zip",
+      "size": 120804780,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-5_iOS_16.7.14.zip"
+    },
+    {
+      "product": "iPhone10,5",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPhone10-5_iOS_16.7.15.zip",
+      "size": 120801859,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-5_iOS_16.7.15.zip"
+    },
+    {
+      "product": "iPhone10,5",
       "ios": "16.7.16",
       "asset": "SSHRD_iPhone10-5_iOS_16.7.16.zip",
-      "size": 122926736,
+      "size": 120804784,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-5_iOS_16.7.16.zip"
+    },
+    {
+      "product": "iPhone10,6",
+      "ios": "16.7.12",
+      "asset": "SSHRD_iPhone10-6_iOS_16.7.12.zip",
+      "size": 120848305,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-6_iOS_16.7.12.zip"
+    },
+    {
+      "product": "iPhone10,6",
+      "ios": "16.7.13",
+      "asset": "SSHRD_iPhone10-6_iOS_16.7.13.zip",
+      "size": 120848204,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-6_iOS_16.7.13.zip"
+    },
+    {
+      "product": "iPhone10,6",
+      "ios": "16.7.14",
+      "asset": "SSHRD_iPhone10-6_iOS_16.7.14.zip",
+      "size": 120847876,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-6_iOS_16.7.14.zip"
+    },
+    {
+      "product": "iPhone10,6",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPhone10-6_iOS_16.7.15.zip",
+      "size": 120848792,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-6_iOS_16.7.15.zip"
     },
     {
       "product": "iPhone10,6",
       "ios": "16.7.16",
       "asset": "SSHRD_iPhone10-6_iOS_16.7.16.zip",
-      "size": 122975351,
+      "size": 120848746,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone10-6_iOS_16.7.16.zip"
+    },
+    {
+      "product": "iPhone6,1",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPhone6-1_iOS_12.5.4.zip",
+      "size": 78216923,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone6-1_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPhone6,1",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPhone6-1_iOS_12.5.5.zip",
+      "size": 78217494,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone6-1_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPhone6,1",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPhone6-1_iOS_12.5.6.zip",
+      "size": 78203295,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone6-1_iOS_12.5.6.zip"
+    },
+    {
+      "product": "iPhone6,1",
+      "ios": "12.5.7",
+      "asset": "SSHRD_iPhone6-1_iOS_12.5.7.zip",
+      "size": 78190692,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone6-1_iOS_12.5.7.zip"
     },
     {
       "product": "iPhone6,1",
       "ios": "12.5.8",
       "asset": "SSHRD_iPhone6-1_iOS_12.5.8.zip",
-      "size": 78810670,
+      "size": 78202528,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone6-1_iOS_12.5.8.zip"
+    },
+    {
+      "product": "iPhone6,2",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPhone6-2_iOS_12.5.4.zip",
+      "size": 78216303,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone6-2_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPhone6,2",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPhone6-2_iOS_12.5.5.zip",
+      "size": 78216318,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone6-2_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPhone6,2",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPhone6-2_iOS_12.5.6.zip",
+      "size": 78203852,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone6-2_iOS_12.5.6.zip"
+    },
+    {
+      "product": "iPhone6,2",
+      "ios": "12.5.7",
+      "asset": "SSHRD_iPhone6-2_iOS_12.5.7.zip",
+      "size": 78190744,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone6-2_iOS_12.5.7.zip"
     },
     {
       "product": "iPhone6,2",
       "ios": "12.5.8",
       "asset": "SSHRD_iPhone6-2_iOS_12.5.8.zip",
-      "size": 78810585,
+      "size": 78202299,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone6-2_iOS_12.5.8.zip"
+    },
+    {
+      "product": "iPhone7,1",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPhone7-1_iOS_12.5.4.zip",
+      "size": 78920551,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone7-1_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPhone7,1",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPhone7-1_iOS_12.5.5.zip",
+      "size": 78918377,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone7-1_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPhone7,1",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPhone7-1_iOS_12.5.6.zip",
+      "size": 78906716,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone7-1_iOS_12.5.6.zip"
+    },
+    {
+      "product": "iPhone7,1",
+      "ios": "12.5.7",
+      "asset": "SSHRD_iPhone7-1_iOS_12.5.7.zip",
+      "size": 78894172,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone7-1_iOS_12.5.7.zip"
     },
     {
       "product": "iPhone7,1",
       "ios": "12.5.8",
       "asset": "SSHRD_iPhone7-1_iOS_12.5.8.zip",
-      "size": 79514706,
+      "size": 78906118,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone7-1_iOS_12.5.8.zip"
+    },
+    {
+      "product": "iPhone7,2",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPhone7-2_iOS_12.5.4.zip",
+      "size": 78919358,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone7-2_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPhone7,2",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPhone7-2_iOS_12.5.5.zip",
+      "size": 78918299,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone7-2_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPhone7,2",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPhone7-2_iOS_12.5.6.zip",
+      "size": 78906726,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone7-2_iOS_12.5.6.zip"
+    },
+    {
+      "product": "iPhone7,2",
+      "ios": "12.5.7",
+      "asset": "SSHRD_iPhone7-2_iOS_12.5.7.zip",
+      "size": 78894242,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone7-2_iOS_12.5.7.zip"
     },
     {
       "product": "iPhone7,2",
       "ios": "12.5.8",
       "asset": "SSHRD_iPhone7-2_iOS_12.5.8.zip",
-      "size": 79514489,
+      "size": 78905901,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone7-2_iOS_12.5.8.zip"
+    },
+    {
+      "product": "iPhone8,1",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPhone8-1_iOS_15.8.4.zip",
+      "size": 106247529,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-1_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPhone8,1",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPhone8-1_iOS_15.8.5.zip",
+      "size": 106262064,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-1_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPhone8,1",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPhone8-1_iOS_15.8.6.zip",
+      "size": 106302015,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-1_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPhone8,1",
+      "ios": "15.8.7",
+      "asset": "SSHRD_iPhone8-1_iOS_15.8.7.zip",
+      "size": 106195270,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-1_iOS_15.8.7.zip"
+    },
+    {
+      "product": "iPhone8,1",
+      "ios": "15.8.8",
+      "asset": "SSHRD_iPhone8-1_iOS_15.8.8.zip",
+      "size": 106239830,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-1_iOS_15.8.8.zip"
+    },
+    {
+      "product": "iPhone8,2",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPhone8-2_iOS_15.8.4.zip",
+      "size": 106240020,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-2_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPhone8,2",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPhone8-2_iOS_15.8.5.zip",
+      "size": 106266999,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-2_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPhone8,2",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPhone8-2_iOS_15.8.6.zip",
+      "size": 106307102,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-2_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPhone8,2",
+      "ios": "15.8.7",
+      "asset": "SSHRD_iPhone8-2_iOS_15.8.7.zip",
+      "size": 106212504,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-2_iOS_15.8.7.zip"
+    },
+    {
+      "product": "iPhone8,2",
+      "ios": "15.8.8",
+      "asset": "SSHRD_iPhone8-2_iOS_15.8.8.zip",
+      "size": 106256757,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-2_iOS_15.8.8.zip"
+    },
+    {
+      "product": "iPhone8,4",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPhone8-4_iOS_15.8.4.zip",
+      "size": 106002401,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-4_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPhone8,4",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPhone8-4_iOS_15.8.5.zip",
+      "size": 106037383,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-4_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPhone8,4",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPhone8-4_iOS_15.8.6.zip",
+      "size": 106078426,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-4_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPhone8,4",
+      "ios": "15.8.7",
+      "asset": "SSHRD_iPhone8-4_iOS_15.8.7.zip",
+      "size": 105981629,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-4_iOS_15.8.7.zip"
+    },
+    {
+      "product": "iPhone8,4",
+      "ios": "15.8.8",
+      "asset": "SSHRD_iPhone8-4_iOS_15.8.8.zip",
+      "size": 106026564,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone8-4_iOS_15.8.8.zip"
+    },
+    {
+      "product": "iPhone9,1",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPhone9-1_iOS_15.8.4.zip",
+      "size": 103051601,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-1_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPhone9,1",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPhone9-1_iOS_15.8.5.zip",
+      "size": 103071339,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-1_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPhone9,1",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPhone9-1_iOS_15.8.6.zip",
+      "size": 103112073,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-1_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPhone9,1",
+      "ios": "15.8.7",
+      "asset": "SSHRD_iPhone9-1_iOS_15.8.7.zip",
+      "size": 103015315,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-1_iOS_15.8.7.zip"
     },
     {
       "product": "iPhone9,1",
       "ios": "15.8.8",
       "asset": "SSHRD_iPhone9-1_iOS_15.8.8.zip",
-      "size": 103374573,
+      "size": 103059811,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-1_iOS_15.8.8.zip"
+    },
+    {
+      "product": "iPhone9,2",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPhone9-2_iOS_15.8.4.zip",
+      "size": 103051778,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-2_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPhone9,2",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPhone9-2_iOS_15.8.5.zip",
+      "size": 103071606,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-2_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPhone9,2",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPhone9-2_iOS_15.8.6.zip",
+      "size": 103112279,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-2_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPhone9,2",
+      "ios": "15.8.7",
+      "asset": "SSHRD_iPhone9-2_iOS_15.8.7.zip",
+      "size": 103015467,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-2_iOS_15.8.7.zip"
     },
     {
       "product": "iPhone9,2",
       "ios": "15.8.8",
       "asset": "SSHRD_iPhone9-2_iOS_15.8.8.zip",
-      "size": 103374844,
+      "size": 103060055,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-2_iOS_15.8.8.zip"
+    },
+    {
+      "product": "iPhone9,3",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPhone9-3_iOS_15.8.4.zip",
+      "size": 103051708,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-3_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPhone9,3",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPhone9-3_iOS_15.8.5.zip",
+      "size": 103071520,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-3_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPhone9,3",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPhone9-3_iOS_15.8.6.zip",
+      "size": 103112075,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-3_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPhone9,3",
+      "ios": "15.8.7",
+      "asset": "SSHRD_iPhone9-3_iOS_15.8.7.zip",
+      "size": 103015416,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-3_iOS_15.8.7.zip"
     },
     {
       "product": "iPhone9,3",
       "ios": "15.8.8",
       "asset": "SSHRD_iPhone9-3_iOS_15.8.8.zip",
-      "size": 103374718,
+      "size": 103060000,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-3_iOS_15.8.8.zip"
+    },
+    {
+      "product": "iPhone9,4",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPhone9-4_iOS_15.8.4.zip",
+      "size": 103052231,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-4_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPhone9,4",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPhone9-4_iOS_15.8.5.zip",
+      "size": 103071693,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-4_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPhone9,4",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPhone9-4_iOS_15.8.6.zip",
+      "size": 103112358,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-4_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPhone9,4",
+      "ios": "15.8.7",
+      "asset": "SSHRD_iPhone9-4_iOS_15.8.7.zip",
+      "size": 103015714,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-4_iOS_15.8.7.zip"
     },
     {
       "product": "iPhone9,4",
       "ios": "15.8.8",
       "asset": "SSHRD_iPhone9-4_iOS_15.8.8.zip",
-      "size": 103375008,
+      "size": 103060069,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPhone9-4_iOS_15.8.8.zip"
+    },
+    {
+      "product": "iPod7,1",
+      "ios": "12.5.4",
+      "asset": "SSHRD_iPod7-1_iOS_12.5.4.zip",
+      "size": 78603265,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPod7-1_iOS_12.5.4.zip"
+    },
+    {
+      "product": "iPod7,1",
+      "ios": "12.5.5",
+      "asset": "SSHRD_iPod7-1_iOS_12.5.5.zip",
+      "size": 78600014,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPod7-1_iOS_12.5.5.zip"
+    },
+    {
+      "product": "iPod7,1",
+      "ios": "12.5.6",
+      "asset": "SSHRD_iPod7-1_iOS_12.5.6.zip",
+      "size": 78585593,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPod7-1_iOS_12.5.6.zip"
+    },
+    {
+      "product": "iPod7,1",
+      "ios": "12.5.7",
+      "asset": "SSHRD_iPod7-1_iOS_12.5.7.zip",
+      "size": 78572496,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPod7-1_iOS_12.5.7.zip"
     },
     {
       "product": "iPod7,1",
       "ios": "12.5.8",
       "asset": "SSHRD_iPod7-1_iOS_12.5.8.zip",
-      "size": 79194515,
+      "size": 78588196,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPod7-1_iOS_12.5.8.zip"
+    },
+    {
+      "product": "iPod9,1",
+      "ios": "15.8.4",
+      "asset": "SSHRD_iPod9-1_iOS_15.8.4.zip",
+      "size": 102218602,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPod9-1_iOS_15.8.4.zip"
+    },
+    {
+      "product": "iPod9,1",
+      "ios": "15.8.5",
+      "asset": "SSHRD_iPod9-1_iOS_15.8.5.zip",
+      "size": 102238572,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPod9-1_iOS_15.8.5.zip"
+    },
+    {
+      "product": "iPod9,1",
+      "ios": "15.8.6",
+      "asset": "SSHRD_iPod9-1_iOS_15.8.6.zip",
+      "size": 102278802,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPod9-1_iOS_15.8.6.zip"
+    },
+    {
+      "product": "iPod9,1",
+      "ios": "15.8.7",
+      "asset": "SSHRD_iPod9-1_iOS_15.8.7.zip",
+      "size": 102182241,
+      "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPod9-1_iOS_15.8.7.zip"
     },
     {
       "product": "iPod9,1",
       "ios": "15.8.8",
       "asset": "SSHRD_iPod9-1_iOS_15.8.8.zip",
-      "size": 102541745,
+      "size": 102226676,
       "download_url": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/download/A7-A11-SSH-Ramdisk/SSHRD_iPod9-1_iOS_15.8.8.zip"
     }
   ]
