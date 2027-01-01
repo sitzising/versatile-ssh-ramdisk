@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Generate the pzb-compatible file listing for an exact IPSW URL.
+"""Generate a pzb-compatible file listing for an exact IPSW URL.
 
-Upstream ifirmware_parser.sh gets this listing with `pzb -l <ipsw_url>`, but on
-large ZIP64 IPSWs (iOS 16.1+ APFS ramdisk builds) pzb can fail to report the
-.dmg entries, leaving ramdisk_file empty and causing:
-    [e] cannot open '1_prepare_ramdisk/<product>_<model>_<buildid>/'
-    hdiutil: attach failed - No such file or directory
+Upstream ifirmware_parser.sh gets this listing with `pzb -l <ipsw_url>`, then
+hardcodes `ramdisk_file = 3rd .dmg`. On iOS 16.1+ ZIP64 IPSWs this breaks twice:
+  1. pzb -l can omit .dmg entries -> ramdisk_file empty -> img4/hdiutil errors.
+  2. The 3rd .dmg by ZIP order may be Cryptex1/SystemOS (2.7 GB), not the
+     RestoreRamDisk (107 MB), so the build downloads/converts the wrong image.
 
-This script reads the remote ZIP central directory (with ZIP64 support) via HTTP
-Range requests and writes exactly the pzb -l format expected by the parser:
+This script reads the remote ZIP central directory (ZIP64-aware) via HTTP Range,
+inspects BuildManifest.plist to find the exact RestoreRamDisk for the target
+BoardConfig, and writes the pzb -l format with that RestoreRamDisk placed 3rd
+among the .dmg entries so upstream's `sed -n 3p` selects it:
     <compressedSize> f <filename>
 """
 import json
 import os
+import plistlib
 import struct
-import sys
 import urllib.request
+import zlib
 
 PRODUCT = os.environ["PRODUCT"]
 BUILDID = os.environ["BUILDID"]
@@ -24,7 +27,7 @@ OUT = os.environ.get("OUT", "")
 TAIL = 65536
 
 
-def fetch_range(url, start, end, timeout=120):
+def fetch_range(url, start, end, timeout=180):
     req = urllib.request.Request(url, headers={"Range": "bytes=%d-%d" % (start, end)})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = r.read()
@@ -33,7 +36,7 @@ def fetch_range(url, start, end, timeout=120):
     return data
 
 
-def zip64_value(extra, header_id):
+def zip64_extra(extra, header_id):
     pos = 0
     while pos + 4 <= len(extra):
         hid, size = struct.unpack_from("<HH", extra, pos)
@@ -47,9 +50,6 @@ def zip64_value(extra, header_id):
 def list_zip(url):
     with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60) as r:
         total = int(r.headers["Content-Length"])
-        if r.headers.get("Accept-Ranges") == "none":
-            raise RuntimeError("server does not support HTTP Range requests")
-
     tail = min(TAIL, total)
     tail_data = fetch_range(url, total - tail, total - 1, timeout=120)
 
@@ -68,52 +68,103 @@ def list_zip(url):
             raise RuntimeError("ZIP64 EOCD not found")
         cd_size, cd_off = struct.unpack_from("<QQ", z64, 40)
 
-    cd = fetch_range(url, cd_off, cd_off + cd_size - 1, timeout=180)
+    cd = fetch_range(url, cd_off, cd_off + cd_size - 1, timeout=240)
     entries = []
     pos = 0
     while pos + 46 <= len(cd) and cd[pos:pos + 4] == b"PK\x01\x02":
-        csize = struct.unpack_from("<I", cd, pos + 20)[0]
+        method = struct.unpack_from("<H", cd, pos + 10)[0]
+        csize, usize = struct.unpack_from("<II", cd, pos + 20)
         nlen, elen, clen = struct.unpack_from("<HHH", cd, pos + 28)
+        lho = struct.unpack_from("<I", cd, pos + 42)[0]
         name = cd[pos + 46:pos + 46 + nlen].decode("utf-8", "ignore")
         extra = cd[pos + 46 + nlen:pos + 46 + nlen + elen]
-        if csize == 0xFFFFFFFF:
-            z64_extra = zip64_value(extra, 0x0001)
-            if len(z64_extra) >= 8:
-                csize = struct.unpack_from("<Q", z64_extra, 0)[0]
+        if csize == 0xFFFFFFFF or usize == 0xFFFFFFFF or lho == 0xFFFFFFFF:
+            z64 = zip64_extra(extra, 0x0001)
+            if csize == 0xFFFFFFFF and len(z64) >= 8:
+                csize = struct.unpack_from("<Q", z64, 0)[0]
+            if usize == 0xFFFFFFFF and len(z64) >= 16:
+                usize = struct.unpack_from("<Q", z64, 8)[0]
+            if lho == 0xFFFFFFFF and len(z64) >= 24:
+                lho = struct.unpack_from("<Q", z64, 16)[0]
         if not name.endswith("/"):
-            entries.append((csize, name))
+            entries.append({"name": name, "csize": csize, "usize": usize,
+                            "method": method, "lho": lho})
         pos += 46 + nlen + elen + clen
     if not entries:
         raise RuntimeError("ZIP central directory parsed 0 files")
     return entries
 
 
+def read_entry(url, entries, wanted):
+    e = next((x for x in entries if x["name"] == wanted), None)
+    if e is None:
+        raise RuntimeError("Entry not found in IPSW: %s" % wanted)
+    lh = fetch_range(url, e["lho"], e["lho"] + 30, timeout=60)
+    if lh[:4] != b"PK\x03\x04":
+        raise RuntimeError("Bad local header for %s" % wanted)
+    nlen, elen = struct.unpack_from("<HH", lh, 26)
+    start = e["lho"] + 30 + nlen + elen
+    comp = fetch_range(url, start, start + e["csize"] - 1, timeout=240)
+    raw = zlib.decompress(comp, -15) if e["method"] == 8 else comp
+    return raw
+
+
+def select_restore_ramdisk(url, entries, board_config):
+    bm = plistlib.loads(read_entry(url, entries, "BuildManifest.plist"))
+    board = (board_config or "").lower()
+    chosen = None
+    for ident in bm.get("BuildIdentities", []):
+        info = ident.get("Info", {})
+        if board and str(info.get("DeviceClass", "")).lower() != board:
+            continue
+        manifest = ident.get("Manifest", {})
+        rd = manifest.get("RestoreRamDisk", {}).get("Info", {}).get("Path")
+        if not rd:
+            continue
+        if chosen is None:
+            chosen = rd
+        if "Erase" in str(info.get("Variant", "")):
+            return rd
+    if not chosen:
+        raise RuntimeError("RestoreRamDisk not found in BuildManifest.plist for %s" % board)
+    return chosen
+
+
 def main():
     with open(FIRMWARES_JSON, "r", encoding="utf-8") as f:
         db = json.load(f)
-    fw = None
-    for item in db["devices"][PRODUCT]["firmwares"]:
-        if str(item.get("buildid", "")).upper() == BUILDID.upper():
-            fw = item
-            break
+    device = db["devices"][PRODUCT]
+    fw = next((item for item in device["firmwares"]
+               if str(item.get("buildid", "")).upper() == BUILDID.upper()), None)
     if fw is None:
         raise SystemExit("Firmware %s / %s not found in %s" % (PRODUCT, BUILDID, FIRMWARES_JSON))
     url = fw["url"]
     entries = list_zip(url)
-    dmgs = [name for _c, name in entries if name.endswith(".dmg")]
+    dmgs = [e for e in entries if e["name"].endswith(".dmg")]
     if not dmgs:
         raise SystemExit("No .dmg entries in IPSW: %s" % url)
+
+    ramdisk = select_restore_ramdisk(url, entries, device.get("BoardConfig", ""))
+    if ramdisk not in [e["name"] for e in dmgs]:
+        raise SystemExit("Selected RestoreRamDisk %s not in IPSW .dmg entries" % ramdisk)
+
+    # Upstream parser requires exactly 5 .dmg entries and picks the 3rd one.
+    # Put the exact RestoreRamDisk at index 2 among the .dmg lines.
+    others = [e for e in dmgs if e["name"] != ramdisk]
+    ordered_dmgs = others[:2] + [next(e for e in dmgs if e["name"] == ramdisk)] + others[2:]
+    ordered = [e for e in entries if not e["name"].endswith(".dmg")] + ordered_dmgs
 
     out = OUT or ("misc/firmware_keys/%s_%s.log" % (PRODUCT, BUILDID))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     # Match pzb -l output: "<compressedSize> f <filename>".
-    # Upstream parser uses `awk -F 'f ' '{print $2}'`, so directory lines are omitted.
     with open(out, "w", encoding="utf-8", newline="\n") as f:
-        for csize, name in entries:
-            f.write("%d f %s\n" % (csize, name))
-    print("Wrote %s (%d files, %d dmg): %s" % (out, len(entries), len(dmgs), ", ".join(dmgs)))
-    if len(dmgs) == 5:
-        print("Upstream parser will select ramdisk: %s" % dmgs[2])
+        for e in ordered:
+            f.write("%d f %s\n" % (e["csize"], e["name"]))
+    print("Wrote %s (%d files, %d dmg): %s" %
+          (out, len(ordered), len(ordered_dmgs), ", ".join(e["name"] for e in ordered_dmgs)))
+    print("Exact RestoreRamDisk (3rd .dmg, selected by upstream): %s" % ramdisk)
+    trustcache = "Firmware/%s.trustcache" % ramdisk
+    print("Trustcache present: %s" % any(e["name"] == trustcache for e in entries))
 
 
 if __name__ == "__main__":
