@@ -45,6 +45,7 @@ jobs:
           while read -r id name; do
             [ -z "$name" ] && continue
             case "$name" in
+              sshrd-log-*) continue ;;
               sshrd-*-ios-*) ;;
               *) continue ;;
             esac
