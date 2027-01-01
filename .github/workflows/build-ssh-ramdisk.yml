@@ -83,6 +83,11 @@ jobs:
       max-parallel: 4
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
+      - name: Checkout builder scripts
+        uses: actions/checkout@v4
+        with:
+          path: builder
+
       - name: Checkout SSHRD_Script_Lite
         uses: actions/checkout@v4
         with:
@@ -96,10 +101,16 @@ jobs:
         with:
           name: ramdisk-catalog
           path: db
-      - name: Install firmware database into SSHRD Lite
+      - name: Pin exact firmware and fetch decryption keys
+        env:
+          PRODUCT: ${{ matrix.product }}
+          IOS: ${{ matrix.ios }}
+          BUILDID: ${{ matrix.buildid }}
         run: |
-          cp -f db/firmwares.json sshrd/misc/firmwares.json
-          echo "Firmware database: $(python3 -c "import json;print(len(json.load(open('sshrd/misc/firmwares.json'))['devices']))") devices"
+          FIRMWARES_JSON=db/firmwares.json OUT=sshrd/misc/firmwares.json \
+            python3 builder/.github/scripts/select_firmware.py
+          PRODUCT="$PRODUCT" IOS="$IOS" BUILDID="$BUILDID" OUT_DIR=sshrd/misc/firmware_keys \
+            python3 builder/.github/scripts/fetch_firmware_keys.py
 
       - name: Cache upstream tools and keys
         uses: actions/cache@v4
