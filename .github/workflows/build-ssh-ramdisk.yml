@@ -45,12 +45,23 @@ permissions:
 jobs:
   prepare:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     outputs:
       matrix: ${{ steps.gen.outputs.matrix }}
       count: ${{ steps.gen.outputs.count }}
       catalog_total: ${{ steps.gen.outputs.catalog_total }}
     steps:
       - uses: actions/checkout@v4
+      - name: Ensure permanent Release exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: A7-A11-SSH-Ramdisk
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "A7-A11 SSH Ramdisk" \
+              --notes "Permanent SSH Ramdisk builds (checkm8 + dropbear) for A7-A11 devices. Each asset is one product + iOS version; ramdisk_manifest.json lists all published builds."
       - name: Fetch complete A7-A11 firmware database (IPSW API v4)
         run: python3 .github/scripts/fetch_ipsw_db.py
       - name: Generate A7-A11 firmware matrix
@@ -77,6 +88,8 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.count > 0
     runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    permissions:
+      contents: write
     timeout-minutes: 12
     strategy:
       fail-fast: false
@@ -218,13 +231,24 @@ jobs:
           done
           ls -lh "$OUT"
 
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: sshrd-${{ matrix.slug }}-ios-${{ matrix.ios }}
-          path: ${{ steps.verify.outputs.out }}
-          retention-days: 90
-          if-no-files-found: error
+      - name: Publish build directly to repository Release (permanent)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: A7-A11-SSH-Ramdisk
+          OUT: ${{ steps.verify.outputs.out }}
+          ASSET: SSHRD_${{ matrix.slug }}_iOS_${{ matrix.ios }}.zip
+        run: |
+          set -e
+          zip -q -r "$ASSET" "$OUT"
+          ls -lh "$ASSET"
+          for attempt in 1 2 3; do
+            if gh release upload "$TAG" "$ASSET" --repo "$GITHUB_REPOSITORY" --clobber; then
+              echo "Published $ASSET to Release $TAG"
+              exit 0
+            fi
+            echo "Upload attempt $attempt failed, retrying..."
+          done
+          exit 1
 
       - name: Upload build log on failure
         if: failure()
@@ -237,7 +261,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-  package:
+  finalize:
     needs: [prepare, build]
     if: always() && needs.build.result != 'cancelled'
     runs-on: ubuntu-latest
@@ -245,70 +269,55 @@ jobs:
       contents: write
       actions: write
     steps:
-      - name: Checkout repository for manifest commit
+      - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Download all ramdisk artifacts
-        uses: actions/download-artifact@v4
-        with:
-          pattern: sshrd-*
-          path: dist
-          merge-multiple: false
 
-      - name: Group archives by product (keep each release asset < 2GB)
-        run: |
-          python3 - <<'PY'
-          import collections, json, os, re, zipfile
-          root = 'dist'
-          if not os.path.isdir(root):
-              raise SystemExit('No ramdisk artifacts to package')
-          groups = collections.defaultdict(list)
-          manifest = []
-          for art in sorted(os.listdir(root)):
-              m = re.fullmatch(r'sshrd-(.+?)-ios-([0-9.]+)', art)
-              if not m:
-                  continue
-              slug, ios = m.group(1), m.group(2)
-              folder = os.path.join(root, art)
-              if not os.path.isdir(folder):
-                  continue
-              files = sorted(f for f in os.listdir(folder) if os.path.isfile(os.path.join(folder, f)))
-              if not files:
-                  continue
-              groups[slug].append((ios, folder, files))
-              manifest.append({
-                  'product_slug': slug, 'ios': ios,
-                  'files': {f: os.path.getsize(os.path.join(folder, f)) for f in files},
-              })
-          os.makedirs('release_assets', exist_ok=True)
-          for slug, items in sorted(groups.items()):
-              out = os.path.join('release_assets', 'SSHRD_%s.zip' % slug)
-              with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-                  for ios, folder, files in items:
-                      for f in files:
-                          z.write(os.path.join(folder, f), '%s_%s/%s' % (slug.replace('-', ','), ios, f))
-              print('Built %s (%d versions, %.1f MB)' % (out, len(items), os.path.getsize(out) / 1048576))
-          with open('manifest.txt', 'w', encoding='utf-8') as f:
-              for e in sorted(manifest, key=lambda x: (x['product_slug'], x['ios'])):
-                  f.write('%s iOS %s: %s\n' % (e['product_slug'].replace('-', ','), e['ios'], ', '.join(e['files'])))
-          with open('ramdisk_manifest.json', 'w', encoding='utf-8') as f:
-              json.dump({'run_id': os.environ.get('GITHUB_RUN_ID'), 'count': len(manifest), 'items': manifest}, f, indent=2)
-          print('Total versions:', len(manifest))
-          PY
-
-      - name: Publish assets to repository Release (permanent)
+      - name: Build manifest from published Release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: A7-A11-SSH-Ramdisk
-          RUN_ID: ${{ github.run_id }}
         run: |
-          set -e
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
-              --title "A7-A11 SSH Ramdisk" \
-              --notes "Permanent SSH Ramdisk builds for A7-A11 checkm8 devices. Assets grouped by product; ramdisk_manifest.json lists every iOS version."
-          gh release upload "$TAG" release_assets/*.zip manifest.txt ramdisk_manifest.json \
-            --repo "$GITHUB_REPOSITORY" --clobber
-          echo "Published to https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
+          python3 - <<'PY2'
+          import json, os, re, urllib.request
+          repo = os.environ['GITHUB_REPOSITORY']
+          tag = os.environ['TAG']
+          token = os.environ['GH_TOKEN']
+          assets = []
+          page = 1
+          while True:
+              url = 'https://api.github.com/repos/%s/releases/tags/%s/assets?per_page=100&page=%d' % (repo, tag, page)
+              req = urllib.request.Request(url, headers={
+                  'Authorization': 'Bearer ' + token,
+                  'Accept': 'application/vnd.github+json',
+                  'User-Agent': 'Versatile-SSHRD',
+              })
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  batch = json.loads(r.read().decode('utf-8'))
+              if not batch:
+                  break
+              assets.extend(batch)
+              page += 1
+          items = []
+          for a in assets:
+              m = re.fullmatch(r'SSHRD_(.+?)_iOS_([0-9.]+)\.zip', a['name'])
+              if not m:
+                  continue
+              items.append({
+                  'product': m.group(1).replace('-', ','),
+                  'ios': m.group(2),
+                  'asset': a['name'],
+                  'size': a['size'],
+                  'download_url': a['browser_download_url'],
+              })
+          items.sort(key=lambda x: (x['product'], [int(v) for v in x['ios'].split('.')]))
+          with open('ramdisk_manifest.json', 'w', encoding='utf-8') as f:
+              json.dump({'release': 'https://github.com/%s/releases/tag/%s' % (repo, tag),
+                         'count': len(items), 'items': items}, f, indent=2)
+          with open('manifest.txt', 'w', encoding='utf-8') as f:
+              for e in items:
+                  f.write('%s iOS %s  %s  (%d bytes)\n' % (e['product'], e['ios'], e['asset'], e['size']))
+          print('Published assets:', len(items))
+          PY2
 
       - name: Commit manifest into repository
         run: |
@@ -319,7 +328,7 @@ jobs:
           git commit -m "Update SSH Ramdisk manifest (run ${{ github.run_id }})"
           git push origin HEAD:${{ github.ref_name }}
 
-      - name: Remove temporary Actions artifacts (keep Release only)
+      - name: Remove temporary Actions artifacts
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
