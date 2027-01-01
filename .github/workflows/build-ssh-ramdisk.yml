@@ -101,7 +101,16 @@ jobs:
         with:
           name: ramdisk-catalog
           path: db
-      - name: Pin exact firmware and fetch decryption keys
+      - name: Cache upstream tools and keys
+        uses: actions/cache@v4
+        with:
+          path: |
+            sshrd/tools/Darwin
+            sshrd/misc/firmware_keys
+            sshrd/misc/shsh
+          key: sshrd-darwin-tools-${{ runner.os }}-v2
+
+      - name: Pin exact firmware, file map and decryption keys
         env:
           PRODUCT: ${{ matrix.product }}
           IOS: ${{ matrix.ios }}
@@ -114,15 +123,12 @@ jobs:
           cp -f sshrd/misc/firmwares.json sshrd/ifirmware_parser/misc/firmwares.json
           PRODUCT="$PRODUCT" IOS="$IOS" BUILDID="$BUILDID" OUT_DIR=sshrd/misc/firmware_keys \
             python3 builder/.github/scripts/fetch_firmware_keys.py
-
-      - name: Cache upstream tools and keys
-        uses: actions/cache@v4
-        with:
-          path: |
-            sshrd/tools/Darwin
-            sshrd/misc/firmware_keys
-            sshrd/misc/shsh
-          key: sshrd-darwin-tools-${{ runner.os }}-v1
+          # pzb -l misses .dmg entries on ZIP64 IPSWs (iOS 16.1+ APFS).
+          # Generate the exact pzb-format file listing from the remote ZIP
+          # central directory so ifirmware_parser.sh picks the right ramdisk.
+          PRODUCT="$PRODUCT" BUILDID="$BUILDID" FIRMWARES_JSON=db/firmwares.json \
+            OUT="sshrd/misc/firmware_keys/${PRODUCT}_${BUILDID}.log" \
+            python3 builder/.github/scripts/generate_firmware_filemap.py
 
       - name: Build SSH Ramdisk (${{ matrix.product }} / iOS ${{ matrix.ios }})
         working-directory: sshrd
@@ -132,11 +138,19 @@ jobs:
           IOS: ${{ matrix.ios }}
         run: |
           chmod +x ./sshrd_lite.sh
+          # hdiutil attach -mountpoint requires an existing directory.
+          mkdir -p /tmp/SSHRD
           # sshrd_lite.sh copies ifirmware_parser.sh / platform_check.sh from the
           # submodule on first run, so do not chmod them beforehand.
           # -b <buildid> is exact; -s <version> uses startswith and can pick 15.7.10 for 15.7.1
           # Product name must keep upstream case (iPhone10,5), NOT all-lowercase.
-          ./sshrd_lite.sh -p "$PRODUCT" -b "$BUILDID"
+          ./sshrd_lite.sh -p "$PRODUCT" -b "$BUILDID" 2>&1 | tee build.log
+          # Upstream has no set -e: fail immediately on parser/img4/hdiutil errors
+          # instead of cascading into a confusing mount failure.
+          if grep -qE '^\[e\]|hdiutil: attach failed|Error init failed' build.log; then
+            echo "Upstream build reported an error; aborting."
+            exit 1
+          fi
 
       - name: Verify outputs
         id: verify
