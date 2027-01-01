@@ -5,3 +5,4 @@ used sshrdtools Build
 <br>
 This repository contains a ramdisk used by Pandoratools to place a device into ramdisk mode.
 
+<br>I won’t explain how to use it—assuming you already know how.
