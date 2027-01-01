@@ -1,0 +1,13 @@
+{
+  "major": 14,
+  "min_version": "14.0",
+  "ramdisk_format": "HFS+",
+  "apfs_repack": false,
+  "ramdisk_dmg_index": 3,
+  "iboot_patcher": "iBoot64Patcher",
+  "fallback_patchers": ["kairos"],
+  "boot_args": "-v",
+  "key_source": "theapplewiki",
+  "patches": ["wc_l_padding", "boardconfig_prefix", "kairos_all_ios"],
+  "notes": ["iOS 14 原生 HFS+ Ramdisk"]
+}

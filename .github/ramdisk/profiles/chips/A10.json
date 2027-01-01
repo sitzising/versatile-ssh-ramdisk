@@ -1,0 +1,14 @@
+{
+  "chip": "A10",
+  "cpids": ["0x8010", "0x8011"],
+  "arch": "arm64",
+  "boot_args": "-v",
+  "iboot_patcher": "auto",
+  "fallback_patchers": ["kairos", "iBoot64Patcher"],
+  "boardconfig_prefix_len": 3,
+  "multi_board_products": [],
+  "notes": [
+    "0x8010=A10 (iPhone 7/7+, iPad 6/7, iPod touch 7)，0x8011=A10X (iPad Pro 10.5/12.9 gen2)",
+    "iOS 17/18 部分 iPad7 构建的 iBSS/iBEC 密钥尚未公开，跳过而非报错"
+  ]
+}

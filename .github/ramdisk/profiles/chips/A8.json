@@ -1,0 +1,14 @@
+{
+  "chip": "A8",
+  "cpids": ["0x7000", "0x7001"],
+  "arch": "arm64",
+  "boot_args": "-v",
+  "iboot_patcher": "auto",
+  "fallback_patchers": ["kairos", "iBoot64Patcher"],
+  "boardconfig_prefix_len": 3,
+  "multi_board_products": [],
+  "notes": [
+    "0x7000=A8 (iPhone 6/6+, iPad mini 4, iPod touch 6)，0x7001=A8X (iPad Air 2)",
+    "iOS 12–16 均由统一引擎处理，16.1+ 走 APFS 重打包"
+  ]
+}

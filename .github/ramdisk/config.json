@@ -1,0 +1,21 @@
+{
+  "name": "Versatile Cross-Version SSH Ramdisk Build System",
+  "version": "1.0",
+  "upstream": {
+    "repo": "mast3rz3ro/SSHRD_Script_Lite",
+    "ref": "main",
+    "script": "sshrd_lite.sh"
+  },
+  "firmware_db": "https://api.ipsw.me/v2.1/firmwares.json/condensed",
+  "key_source": "https://theapplewiki.com/wiki/Firmware_Keys/{major}.x",
+  "runner": "macos-15-intel",
+  "release_tag": "A7-A11-SSH-Ramdisk",
+  "matrix_limit": 240,
+  "max_parallel": 5,
+  "supported_chips": ["A7", "A8", "A9", "A10", "A11"],
+  "supported_major_ios": [12, 13, 14, 15, 16],
+  "required_outputs": [
+    "iBSS.img4", "iBEC.img4", "kernelcache.img4",
+    "devicetree.img4", "ramdisk.img4"
+  ]
+}

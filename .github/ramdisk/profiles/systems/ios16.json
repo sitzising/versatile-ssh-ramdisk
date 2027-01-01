@@ -1,0 +1,23 @@
+{
+  "major": 16,
+  "min_version": "16.0",
+  "ramdisk_format": "APFS>=16.1 else HFS+",
+  "apfs_split_version": "16.1",
+  "apfs_repack": true,
+  "ramdisk_dmg_index": 3,
+  "iboot_patcher": "kairos",
+  "fallback_patchers": ["iBoot64Patcher"],
+  "boot_args": "-v",
+  "key_source": "theapplewiki",
+  "patches": ["wc_l_padding", "boardconfig_prefix", "kairos_all_ios", "hdiutil_ci"],
+  "hdiutil": {
+    "attach_flags": ["-owners off", "-nobrowse", "-noautoopen"],
+    "staging": "ditto",
+    "create_size": "512m",
+    "filesystem": "HFS+"
+  },
+  "notes": [
+    "iOS 16.0 仍为 HFS+，16.1+ 为 APFS RestoreRamDisk，需 ditto 中转后 hdiutil 生成 HFS+ Ramdisk",
+    "ZIP64 IPSW 中央目录解析由 generate_firmware_filemap.py 统一处理"
+  ]
+}

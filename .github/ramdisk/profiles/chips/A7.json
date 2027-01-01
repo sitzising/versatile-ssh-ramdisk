@@ -1,0 +1,14 @@
+{
+  "chip": "A7",
+  "cpids": ["0x8960"],
+  "arch": "arm64",
+  "boot_args": "-v",
+  "iboot_patcher": "iBoot64Patcher",
+  "fallback_patchers": ["kairos"],
+  "boardconfig_prefix_len": 3,
+  "multi_board_products": [],
+  "notes": [
+    "iOS 12.5.x 的 iBSS 在 iBoot64Patcher 下会抛 assure failed，需 kairos 回退并放开 iOS<15 的 kairos 限制",
+    "仅支持 iOS 12–15 的 HFS+ Ramdisk，ramdisk 由 3rd .dmg 选取"
+  ]
+}

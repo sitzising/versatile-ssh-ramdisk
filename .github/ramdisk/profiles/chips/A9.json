@@ -1,0 +1,15 @@
+{
+  "chip": "A9",
+  "cpids": ["0x8000", "0x8001", "0x8003"],
+  "arch": "arm64",
+  "boot_args": "-v",
+  "iboot_patcher": "auto",
+  "fallback_patchers": ["kairos", "iBoot64Patcher"],
+  "boardconfig_prefix_len": 3,
+  "multi_board_products": ["iPhone8,1", "iPhone8,2", "iPhone8,4", "iPad6,11", "iPad6,12"],
+  "notes": [
+    "上述 5 款机型的 IPSW BuildManifest 含多个 BoardConfig，必须传 -m <BoardConfig>",
+    "前缀长度取 3（如 j72sap）以精确匹配 BuildManifest，避免上游前 2 字符误配",
+    "0x8000=A9 (iPhone 6s/6s+, iPad Pro 9.7)，0x8001=A9X (iPad 5/Pro)，0x8003=A9 (iPhone SE)"
+  ]
+}
