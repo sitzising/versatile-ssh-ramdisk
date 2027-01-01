@@ -130,6 +130,25 @@ jobs:
             OUT="sshrd/misc/firmware_keys/${PRODUCT}_${BUILDID}.log" \
             python3 builder/.github/scripts/generate_firmware_filemap.py
 
+      - name: Patch upstream parser for macOS wc -l padding
+        run: |
+          python3 - <<'PY'
+          p = 'sshrd/ifirmware_parser.sh'
+          s = open(p, encoding='utf-8').read()
+          old = (
+              '\tif [ "$(echo $files_list | tr \' \' \'\\n\' | grep .dmg$ | wc -l)" = "5" ]; then\n'
+              '\t\tramdisk_file=$(echo $files_list | tr \' \' \'\\n\' | grep .dmg$ | sed -n 3p)\n'
+              '\tfi\n'
+          )
+          new = (
+              '\tramdisk_file=$(echo $files_list | tr \' \' \'\\n\' | grep .dmg$ | sed -n 3p)\n'
+              '\tif [ -z "$ramdisk_file" ]; then echo "[e] Cannot parse ramdisk filename !"; exit 1; fi\n'
+          )
+          assert old in s, 'upstream parser pattern not found'
+          open(p, 'w', encoding='utf-8', newline='\n').write(s.replace(old, new, 1))
+          print('Patched upstream parser: select 3rd .dmg unconditionally (BSD wc -l padding bug)')
+          PY
+
       - name: Build SSH Ramdisk (${{ matrix.product }} / iOS ${{ matrix.ios }})
         working-directory: sshrd
         env:
