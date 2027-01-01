@@ -154,13 +154,35 @@ jobs:
           # -copyuid root makes diskimages-helper hang while rebuilding the
           # APFS ramdisk as HFS+. Follow iPh0ne4s/SSHRD_Script: -owners off,
           # no ownership copy, and suppress Finder/autoopen prompts.
+          import re
           p = 'sshrd/sshrd_lite.sh'
           s = open(p, encoding='utf-8').read()
           s = s.replace("hdiutil attach -mountpoint '/tmp/SSHRD' ",
                         "hdiutil attach -mountpoint '/tmp/SSHRD' -owners off -nobrowse -noautoopen ")
           s = s.replace(' -copyuid root ', ' ')
-          open(p, 'w', encoding='utf-8', newline='\n').write(s)
-          print('Patched sshrd_lite.sh: hdiutil attach -owners off -nobrowse -noautoopen, dropped -copyuid root')
+          # Reading the source folder directly from a mounted APFS disk image can
+          # hang diskimages-helper on GitHub macOS runners. Stage the contents
+          # locally with ditto first, detach the APFS image, then create HFS+.
+          pat = (
+              r"hdiutil create -size 210m[^\n]*reassigned_ramdisk\.dmg'\n"
+              r"\s*hdiutil detach -force '/tmp/SSHRD'\n"
+              r"\s*hdiutil attach -mountpoint '/tmp/SSHRD'[^\n]*reassigned_ramdisk\.dmg'"
+          )
+          repl = (
+              "\t\techo '[+] Staging APFS ramdisk contents ...'\n"
+              "\t\trm -rf /tmp/SSHRD_stage && mkdir -p /tmp/SSHRD_stage\n"
+              "\t\tditto --noextattr --noacl --norsrc '/tmp/SSHRD'/ '/tmp/SSHRD_stage'/\n"
+              "\t\techo '[+] Detaching APFS ramdisk ...'\n"
+              "\t\thdiutil detach -force '/tmp/SSHRD' || true\n"
+              "\t\techo '[+] Creating HFS+ ramdisk from staged contents ...'\n"
+              "\t\thdiutil create -size 210m -imagekey diskimage-class=CRawDiskImage -format UDZO -fs HFS+ -layout NONE -srcfolder '/tmp/SSHRD_stage' \"$temp_folder\"'/reassigned_ramdisk.dmg'\n"
+              "\t\techo '[+] Attaching HFS+ ramdisk ...'\n"
+              "\t\thdiutil attach -mountpoint '/tmp/SSHRD' -owners off -nobrowse -noautoopen \"$temp_folder\"'/reassigned_ramdisk.dmg'"
+          )
+          s2, n = re.subn(pat, repl, s, count=1)
+          assert n == 1, 'hdiutil create/detach/attach block not found'
+          open(p, 'w', encoding='utf-8', newline='\n').write(s2)
+          print('Patched sshrd_lite.sh: staged ditto + hdiutil -owners off -nobrowse -noautoopen')
           PY
 
       - name: Build SSH Ramdisk (${{ matrix.product }} / iOS ${{ matrix.ios }})
