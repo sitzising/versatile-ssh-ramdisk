@@ -105,6 +105,7 @@ def main():
                 "ios": v,
                 "buildid": versions[v],
                 "cpid": hex(info["cpid"]),
+                "slug": prod.replace(",", "-"),
                 "name": info.get("name", ""),
             }
             for v in sorted(versions, key=ver_key, reverse=True)
