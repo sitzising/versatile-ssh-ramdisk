@@ -117,7 +117,9 @@ jobs:
           BUILDID: ${{ matrix.buildid }}
           IOS: ${{ matrix.ios }}
         run: |
-          chmod +x ./sshrd_lite.sh ./ifirmware_parser.sh ./misc/platform_check.sh
+          chmod +x ./sshrd_lite.sh
+          # sshrd_lite.sh copies ifirmware_parser.sh / platform_check.sh from the
+          # submodule on first run, so do not chmod them beforehand.
           # -b <buildid> is exact; -s <version> uses startswith and can pick 15.7.10 for 15.7.1
           # Product name must keep upstream case (iPhone10,5), NOT all-lowercase.
           ./sshrd_lite.sh -p "$PRODUCT" -b "$BUILDID"
@@ -165,6 +167,7 @@ jobs:
           merge-multiple: false
       - name: Create archive
         run: |
+          if [ ! -d dist ]; then echo "No ramdisk artifacts to package"; exit 0; fi
           cd dist
           find . -maxdepth 2 -type f -printf '%p %s bytes\n' | sort > ../manifest.txt
           cd ..
