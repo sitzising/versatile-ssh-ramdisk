@@ -116,9 +116,9 @@ def main():
     # Round-robin across products so every model gets coverage before hitting
     # GitHub Actions' 256-entry matrix limit.
     selected = []
-    if wanted_ios or len(by_product) <= max_total:
+    if wanted_ios:
         for prod, items in by_product.items():
-            selected.extend(items[:max_per_product] if not wanted_ios else items)
+            selected.extend(items)
     else:
         queues = {p: list(items[:max_per_product]) for p, items in by_product.items()}
         while queues and len(selected) < max_total:
