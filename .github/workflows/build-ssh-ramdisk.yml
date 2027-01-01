@@ -1,0 +1,180 @@
+name: Build A7-A11 SSH Ramdisk
+
+# Builds checkm8 SSH Ramdisk (dropbear + mount_filesystems) for A7-A11 devices
+# using mast3rz3ro/SSHRD_Script_Lite on Intel macOS.
+# iOS <= 16.0 -> HFS+ ramdisk, iOS >= 16.1 -> APFS ramdisk (hdiutil).
+# All A7-A11 CPIDs (0x8960 / 0x7000-1 / 0x8000-3 / 0x8010-2 / 0x8015) are
+# covered by the upstream bundled SHSH tickets.
+
+on:
+  workflow_dispatch:
+    inputs:
+      product:
+        description: 'Product type (exact case, e.g. iPhone10,5). ALL = all A7-A11 models'
+        required: false
+        default: 'iPhone10,5'
+        type: string
+      ios:
+        description: 'iOS version (e.g. 16.7.1). ALL = all available versions (>= min_ios)'
+        required: false
+        default: '16.7.1'
+        type: string
+      min_ios:
+        description: 'Minimum iOS when IOS=ALL (iOS 11.3 or lower may fail)'
+        required: false
+        default: '12.0'
+        type: string
+      max_per_product:
+        description: 'Max versions per product when IOS=ALL (newest first)'
+        required: false
+        default: '8'
+        type: string
+      runner:
+        description: 'macOS runner (Intel recommended for upstream x86_64 tools)'
+        required: false
+        default: 'macos-15-intel'
+        type: choice
+        options:
+          - macos-15-intel
+          - macos-14
+          - macos-15
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
+      count: ${{ steps.gen.outputs.count }}
+      catalog_total: ${{ steps.gen.outputs.catalog_total }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch complete A7-A11 firmware database (IPSW API v4)
+        run: python3 .github/scripts/fetch_ipsw_db.py
+      - name: Generate A7-A11 firmware matrix
+        id: gen
+        env:
+          PRODUCT: ${{ inputs.product }}
+          IOS: ${{ inputs.ios }}
+          MIN_IOS: ${{ inputs.min_ios }}
+          MAX_PER_PRODUCT: ${{ inputs.max_per_product }}
+          MAX_TOTAL: '240'
+          FIRMWARES_JSON: firmwares.json
+          CATALOG_OUT: ramdisk_catalog.json
+        run: python3 .github/scripts/build_ramdisk_matrix.py
+      - name: Publish firmware database and catalog
+        uses: actions/upload-artifact@v4
+        with:
+          name: ramdisk-catalog
+          path: |
+            firmwares.json
+            ramdisk_catalog.json
+          retention-days: 30
+
+  build:
+    needs: prepare
+    if: needs.prepare.outputs.count > 0
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Checkout SSHRD_Script_Lite
+        uses: actions/checkout@v4
+        with:
+          repository: mast3rz3ro/SSHRD_Script_Lite
+          ref: main
+          path: sshrd
+          submodules: recursive
+
+      - name: Use the same firmware database as the matrix
+        uses: actions/download-artifact@v4
+        with:
+          name: ramdisk-catalog
+          path: db
+      - name: Install firmware database into SSHRD Lite
+        run: |
+          cp -f db/firmwares.json sshrd/misc/firmwares.json
+          echo "Firmware database: $(python3 -c "import json;print(len(json.load(open('sshrd/misc/firmwares.json'))['devices']))") devices"
+
+      - name: Cache upstream tools and keys
+        uses: actions/cache@v4
+        with:
+          path: |
+            sshrd/tools/Darwin
+            sshrd/misc/firmware_keys
+            sshrd/misc/shsh
+          key: sshrd-darwin-tools-${{ runner.os }}-v1
+
+      - name: Build SSH Ramdisk (${{ matrix.product }} / iOS ${{ matrix.ios }})
+        working-directory: sshrd
+        env:
+          PRODUCT: ${{ matrix.product }}
+          BUILDID: ${{ matrix.buildid }}
+          IOS: ${{ matrix.ios }}
+        run: |
+          chmod +x ./sshrd_lite.sh ./ifirmware_parser.sh ./misc/platform_check.sh
+          # -b <buildid> is exact; -s <version> uses startswith and can pick 15.7.10 for 15.7.1
+          # Product name must keep upstream case (iPhone10,5), NOT all-lowercase.
+          ./sshrd_lite.sh -p "$PRODUCT" -b "$BUILDID"
+
+      - name: Verify outputs
+        id: verify
+        run: |
+          set -e
+          OUT=$(find sshrd/2_ssh_ramdisk -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          echo "out=$OUT" >> "$GITHUB_OUTPUT"
+          for f in iBSS.img4 iBEC.img4 kernelcache.img4 devicetree.img4 ramdisk.img4; do
+            test -s "$OUT/$f" || { echo "MISSING $f"; exit 1; }
+          done
+          ls -lh "$OUT"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sshrd-${{ replace(matrix.product, ',', '-') }}-ios-${{ matrix.ios }}
+          path: ${{ steps.verify.outputs.out }}
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sshrd-log-${{ replace(matrix.product, ',', '-') }}-ios-${{ matrix.ios }}
+          path: |
+            sshrd/1_prepare_ramdisk/*.log
+            sshrd/misc/firmware_keys/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  package:
+    needs: [prepare, build]
+    if: always() && needs.build.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all ramdisk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sshrd-*
+          path: dist
+          merge-multiple: false
+      - name: Create archive
+        run: |
+          cd dist
+          find . -maxdepth 2 -type f -printf '%p %s bytes\n' | sort > ../manifest.txt
+          cd ..
+          zip -q -r A7-A11-SSH-Ramdisk.zip dist manifest.txt
+          ls -lh A7-A11-SSH-Ramdisk.zip
+      - name: Upload combined archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: A7-A11-SSH-Ramdisk
+          path: |
+            A7-A11-SSH-Ramdisk.zip
+            manifest.txt
+          retention-days: 90
