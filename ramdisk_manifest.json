@@ -1,6 +1,6 @@
 {
   "release": "https://github.com/sitzising/versatile-ssh-ramdisk/releases/tag/A7-A11-SSH-Ramdisk",
-  "count": 40,
+  "count": 48,
   "items": [
     {
       "product": "iPad4,4",
@@ -144,9 +144,23 @@
     },
     {
       "product": "iPad6,3",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPad6-3_iOS_16.7.15.zip",
+      "size": 123631606,
+      "download_url": null
+    },
+    {
+      "product": "iPad6,3",
       "ios": "16.7.16",
       "asset": "SSHRD_iPad6-3_iOS_16.7.16.zip",
       "size": 123631715,
+      "download_url": null
+    },
+    {
+      "product": "iPad6,4",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPad6-4_iOS_16.7.15.zip",
+      "size": 123631420,
       "download_url": null
     },
     {
@@ -158,9 +172,23 @@
     },
     {
       "product": "iPad6,7",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPad6-7_iOS_16.7.15.zip",
+      "size": 123314758,
+      "download_url": null
+    },
+    {
+      "product": "iPad6,7",
       "ios": "16.7.16",
       "asset": "SSHRD_iPad6-7_iOS_16.7.16.zip",
       "size": 123315425,
+      "download_url": null
+    },
+    {
+      "product": "iPad6,8",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPad6-8_iOS_16.7.15.zip",
+      "size": 123316123,
       "download_url": null
     },
     {
@@ -172,9 +200,23 @@
     },
     {
       "product": "iPhone10,1",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPhone10-1_iOS_16.7.15.zip",
+      "size": 122925979,
+      "download_url": null
+    },
+    {
+      "product": "iPhone10,1",
       "ios": "16.7.16",
       "asset": "SSHRD_iPhone10-1_iOS_16.7.16.zip",
       "size": 122926022,
+      "download_url": null
+    },
+    {
+      "product": "iPhone10,2",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPhone10-2_iOS_16.7.15.zip",
+      "size": 122926794,
       "download_url": null
     },
     {
@@ -186,9 +228,23 @@
     },
     {
       "product": "iPhone10,3",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPhone10-3_iOS_16.7.15.zip",
+      "size": 122974398,
+      "download_url": null
+    },
+    {
+      "product": "iPhone10,3",
       "ios": "16.7.16",
       "asset": "SSHRD_iPhone10-3_iOS_16.7.16.zip",
       "size": 122975107,
+      "download_url": null
+    },
+    {
+      "product": "iPhone10,4",
+      "ios": "16.7.15",
+      "asset": "SSHRD_iPhone10-4_iOS_16.7.15.zip",
+      "size": 122926626,
       "download_url": null
     },
     {
