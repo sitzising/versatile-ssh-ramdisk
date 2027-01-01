@@ -124,6 +124,16 @@ def cmd_plan(args):
     if args.major and args.major.upper() != "ALL":
         filt_major = int(re.sub(r"\D", "", args.major))
 
+    exact_pairs = set()
+    if args.pairs:
+        for tok in args.pairs.split(","):
+            if ":" in tok:
+                pr, v = tok.rsplit(":", 1)
+                exact_pairs.add((pr.strip(), v.strip()))
+        if not exact_pairs:
+            raise SystemExit("Invalid --pairs: %r" % args.pairs)
+        filt_products = filt_ios = filt_major = None
+
     min_key = ver_key(args.min_ios)
     by_product = {}
     catalog = []
@@ -181,7 +191,13 @@ def cmd_plan(args):
         return out
 
     selected = []
-    if filt_ios:
+    if exact_pairs:
+        for prod, items in by_product.items():
+            for it in items:
+                if (prod, it["ios"]) in exact_pairs:
+                    selected.append(it)
+        selected = selected[:args.max_total]
+    elif filt_ios:
         for items in by_product.values():
             selected.extend(items)
     else:
@@ -225,6 +241,34 @@ def _patch_ifirmware_parser(path, cfg):
     n = cfg["boardconfig_prefix_len"]
     s = s.replace('grep \'<string>\'"${product_model:0:2}"',
                   'grep \'<string>\'"${product_model:0:%d}"' % n)
+    # Old IPSWs contain multiple kernelcache.release.* files. Upstream matches
+    # by the first digit of the product name with `grep -o`, which truncates
+    # e.g. kernelcache.release.ipad6f to kernelcache.release.ipad6. Prefer the
+    # exact BuildManifest KernelCache path emitted by generate_firmware_filemap.py.
+    start = s.find('\t\t# Parse kernelcache file\n')
+    end = s.find('\t\tdevicetree_file=', start) if start >= 0 else -1
+    if start >= 0 and end > start:
+        kc = (
+            '\t\t# Parse kernelcache file (exact BuildManifest path from profile engine)\n'
+            '\t\tif [ -s "$filenames.kernelcache" ]; then\n'
+            '\t\t\tkernel_file=$(head -n 1 "$filenames.kernelcache")\n'
+            '\t\telse\n'
+            '\t\t\tdummy_var=$(echo $files_list | tr \' \' \'\\n\' | grep -c kernelcache)\n'
+            '\t\t\tif [ "$dummy_var" = \'1\' ]; then\n'
+            '\t\t\t\tkernel_file=$(echo $files_list | tr \' \' \'\\n\' | grep kernelcache)\n'
+            '\t\t\telif [ "$dummy_var" = \'2\' ]; then\n'
+            '\t\t\t\tdummy_var=$(echo $product_name | tr \' \' \'\\n\' | grep -o [1-9] | sed -n 1p)\n'
+            '\t\t\t\tif [ "$product_name" = "iPad4,4" ] || [ "$product_name" = "iPad4,5" ] || [ "$product_name" = "iPad4,6" ]; then\n'
+            '\t\t\t\t\tdummy_var="b"\n'
+            '\t\t\t\tfi\n'
+            '\t\t\t\tkernel_file=$(echo $files_list | tr \' \' \'\\n\' | grep -o kernelcache*.*"$dummy_var" | sed -n 1p)\n'
+            '\t\t\telse\n'
+            '\t\t\t\techo \'[e] Cannot parse the kernel filename !\'\n'
+            '\t\t\t\texit 1\n'
+            '\t\t\tfi\n'
+            '\t\tfi\n'
+        )
+        s = s[:start] + kc + s[end:]
     Path(path).write_text(s, encoding="utf-8", newline="\n")
 
 
@@ -394,6 +438,7 @@ def main():
     x.add_argument("--max-total", type=int, default=CONFIG["matrix_limit"])
     x.add_argument("--firmwares-json", default="firmwares.json")
     x.add_argument("--catalog-out", default="ramdisk_catalog.json")
+    x.add_argument("--pairs", default="", help="Exact product:ios pairs, comma-separated")
     x.set_defaults(fn=cmd_plan)
     x = sub.add_parser("patch"); x.add_argument("--chip", required=True); x.add_argument("--ios", required=True)
     x.add_argument("--root", default="sshrd"); x.set_defaults(fn=cmd_patch)

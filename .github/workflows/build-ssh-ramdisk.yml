@@ -47,6 +47,11 @@ on:
         required: false
         default: '240'
         type: string
+      pairs:
+        description: 'Optional exact product:ios pairs, comma-separated (overrides other filters)'
+        required: false
+        default: ''
+        type: string
       runner:
         description: 'macOS runner (Intel recommended for upstream x86_64 tools)'
         required: false
@@ -88,10 +93,12 @@ jobs:
           MIN_IOS: ${{ inputs.min_ios }}
           MAX_PER_PRODUCT: ${{ inputs.max_per_product }}
           MAX_TOTAL: ${{ inputs.max_total }}
+          PAIRS: ${{ inputs.pairs }}
         run: |
           python3 .github/ramdisk/engine.py plan \
             --chip "$CHIP" --major "$MAJOR" --product "$PRODUCT" --ios "$IOS" \
             --min-ios "$MIN_IOS" --max-per-product "$MAX_PER_PRODUCT" --max-total "$MAX_TOTAL" \
+            --pairs "$PAIRS" \
             --firmwares-json firmwares.json --catalog-out ramdisk_catalog.json
       - name: Publish firmware database and catalog
         uses: actions/upload-artifact@v4

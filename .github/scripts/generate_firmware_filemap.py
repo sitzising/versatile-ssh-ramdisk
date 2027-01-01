@@ -130,6 +130,25 @@ def select_restore_ramdisk(url, entries, board_config):
     return chosen
 
 
+def select_kernelcache(url, entries, board_config):
+    """Exact KernelCache path for the target BoardConfig from BuildManifest."""
+    bm = plistlib.loads(read_entry(url, entries, "BuildManifest.plist"))
+    board = (board_config or "").lower()
+    for ident in bm.get("BuildIdentities", []):
+        info = ident.get("Info", {})
+        if board and str(info.get("DeviceClass", "")).lower() != board:
+            continue
+        kc = ident.get("Manifest", {}).get("KernelCache", {}).get("Info", {}).get("Path")
+        if kc:
+            return kc
+    # Fallback: any KernelCache path listed in BuildManifest
+    for ident in bm.get("BuildIdentities", []):
+        kc = ident.get("Manifest", {}).get("KernelCache", {}).get("Info", {}).get("Path")
+        if kc:
+            return kc
+    return None
+
+
 def main():
     with open(FIRMWARES_JSON, "r", encoding="utf-8") as f:
         db = json.load(f)
@@ -165,6 +184,14 @@ def main():
     print("Exact RestoreRamDisk (3rd .dmg, selected by upstream): %s" % ramdisk)
     trustcache = "Firmware/%s.trustcache" % ramdisk
     print("Trustcache present: %s" % any(e["name"] == trustcache for e in entries))
+    # Old IPSWs bundle multiple kernelcache.release.* files; upstream's
+    # digit-prefix grep truncates names (ipad6f -> ipad6). Write the exact
+    # BuildManifest KernelCache path as a sidecar consumed by the engine patch.
+    kernelcache = select_kernelcache(url, entries, device.get("BoardConfig", ""))
+    if kernelcache and kernelcache in [e["name"] for e in entries]:
+        with open(out + ".kernelcache", "w", encoding="utf-8", newline="\n") as f:
+            f.write(kernelcache + "\n")
+        print("Exact KernelCache: %s" % kernelcache)
 
 
 if __name__ == "__main__":
