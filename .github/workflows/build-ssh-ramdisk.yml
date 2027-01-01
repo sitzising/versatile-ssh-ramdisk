@@ -109,6 +109,9 @@ jobs:
         run: |
           FIRMWARES_JSON=db/firmwares.json OUT=sshrd/misc/firmwares.json \
             python3 builder/.github/scripts/select_firmware.py
+          # sshrd_lite.sh copies this file from the submodule on first run,
+          # so the pinned database must be written to both locations.
+          cp -f sshrd/misc/firmwares.json sshrd/ifirmware_parser/misc/firmwares.json
           PRODUCT="$PRODUCT" IOS="$IOS" BUILDID="$BUILDID" OUT_DIR=sshrd/misc/firmware_keys \
             python3 builder/.github/scripts/fetch_firmware_keys.py
 
