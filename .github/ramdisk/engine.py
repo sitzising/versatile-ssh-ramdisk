@@ -334,8 +334,36 @@ def cmd_verify(args):
     print("out=%s" % out)
 
 
+def _fetch_release_assets(repo, tag):
+    """Fetch all Release assets via GitHub REST API (paginated, token-aware)."""
+    import urllib.request
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "Versatile-SSHRD"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    base = "https://api.github.com/repos/%s" % repo
+
+    def get(url):
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read().decode("utf-8"))
+
+    rel = get("%s/releases/tags/%s" % (base, tag))
+    assets, page = [], 1
+    while True:
+        batch = get("%s/releases/%s/assets?per_page=100&page=%d" % (base, rel["id"], page))
+        if not batch:
+            break
+        assets.extend(batch)
+        page += 1
+    return assets
+
+
 def cmd_manifest(args):
-    assets = json.loads(Path(args.assets_json).read_text(encoding="utf-8"))
+    if args.from_api:
+        assets = _fetch_release_assets(args.repo, args.tag)
+    else:
+        assets = json.loads(Path(args.assets_json).read_text(encoding="utf-8"))
     items = []
     for a in assets:
         m = re.fullmatch(r"SSHRD_(.+?)_iOS_([0-9.]+)\.zip", a["name"])
@@ -379,8 +407,11 @@ def main():
     x.set_defaults(fn=cmd_build)
     x = sub.add_parser("verify"); x.add_argument("--root", default="sshrd"); x.set_defaults(fn=cmd_verify)
     x = sub.add_parser("manifest")
-    for k in ("assets-json", "repo-dir", "repo"):
+    for k in ("repo-dir", "repo"):
         x.add_argument("--" + k, required=True)
+    x.add_argument("--tag", default=CONFIG["release_tag"])
+    x.add_argument("--assets-json")
+    x.add_argument("--from-api", action="store_true")
     x.set_defaults(fn=cmd_manifest)
     args = p.parse_args()
     args.fn(args)

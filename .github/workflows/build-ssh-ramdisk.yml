@@ -231,10 +231,8 @@ jobs:
             echo "Release $TAG not found; skipping manifest"
             exit 0
           fi
-          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG/assets?per_page=100" \
-            --paginate --jq '[.[] | {name,size,browser_download_url}]' > release_assets.json
           python3 .github/ramdisk/engine.py manifest \
-            --assets-json release_assets.json --repo-dir . --repo "$GITHUB_REPOSITORY"
+            --from-api --tag "$TAG" --repo "$GITHUB_REPOSITORY" --repo-dir .
 
       - name: Commit manifest into repository
         run: |
