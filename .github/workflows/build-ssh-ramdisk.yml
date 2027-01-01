@@ -161,8 +161,14 @@ jobs:
                   continue
               s = open(p, encoding='utf-8').read()
               assert old in s, 'upstream parser pattern not found in ' + p
-              open(p, 'w', encoding='utf-8', newline='\n').write(s.replace(old, new, 1))
-              print('Patched ' + p + ': select 3rd .dmg unconditionally (BSD wc -l padding bug)')
+              s = s.replace(old, new, 1)
+              # Upstream takes only the first 2 chars of BoardConfig when
+              # reading BuildManifest model versions, so iPad6,12 (j72sap)
+              # incorrectly sees j71sap/j71tap. Use 3 chars to scope by board.
+              s = s.replace('grep \'<string>\'"${product_model:0:2}"',
+                            'grep \'<string>\'"${product_model:0:3}"')
+              open(p, 'w', encoding='utf-8', newline='\n').write(s)
+              print('Patched ' + p + ': select 3rd .dmg + 3-char BoardConfig model match')
           # macOS CI has no interactive DiskArbitration authorization:
           # -copyuid root makes diskimages-helper hang while rebuilding the
           # APFS ramdisk as HFS+. Follow iPh0ne4s/SSHRD_Script: -owners off,
@@ -173,6 +179,10 @@ jobs:
           s = s.replace("hdiutil attach -mountpoint '/tmp/SSHRD' ",
                         "hdiutil attach -mountpoint '/tmp/SSHRD' -owners off -nobrowse -noautoopen ")
           s = s.replace(' -copyuid root ', ' ')
+          # Allow kairos (-y 1) on iOS < 15 as well; upstream restricts it to >=15
+          # even though A7/iOS12 iBSS fails under iBoot64Patcher (assure failed).
+          s = s.replace('if [ "$check_ios" -ge \'150\' ] && [ "$patch_iboot_with" = \'kairos\' ]; then',
+                        'if [ "$patch_iboot_with" = \'kairos\' ]; then')
           # Reading the source folder directly from a mounted APFS disk image can
           # hang diskimages-helper on GitHub macOS runners. Stage the contents
           # locally with ditto first, detach the APFS image, then create HFS+.
