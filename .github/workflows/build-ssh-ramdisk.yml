@@ -93,7 +93,7 @@ jobs:
     timeout-minutes: 12
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 5
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
       - name: Checkout builder scripts
@@ -212,12 +212,28 @@ jobs:
           # submodule on first run, so do not chmod them beforehand.
           # -b <buildid> is exact; -s <version> uses startswith and can pick 15.7.10 for 15.7.1
           # Product name must keep upstream case (iPhone10,5), NOT all-lowercase.
-          ./sshrd_lite.sh -p "$PRODUCT" -b "$BUILDID" 2>&1 | tee build.log
-          # Upstream has no set -e: fail immediately on parser/img4/hdiutil errors
-          # instead of cascading into a confusing mount failure.
-          if grep -qE '^\[e\]|hdiutil: attach failed|Error init failed' build.log; then
-            echo "Upstream build reported an error; aborting."
-            exit 1
+          # Five products have multiple BoardConfigs in BuildManifest and require -m.
+          BOARD=$(python3 -c "import json;print(json.load(open('../db/firmwares.json'))['devices']['$PRODUCT']['BoardConfig'].lower())")
+          EXTRA=()
+          case "$PRODUCT" in
+            iPhone8,1|iPhone8,2|iPhone8,4|iPad6,11|iPad6,12) EXTRA+=(-m "$BOARD");;
+          esac
+          try_build() {
+            rm -f build.log
+            ./sshrd_lite.sh -p "$PRODUCT" -b "$BUILDID" "${EXTRA[@]}" "$@" 2>&1 | tee build.log
+            ! grep -qE '^\[e\]|hdiutil: attach failed|Error init failed|assure failed' build.log
+          }
+          if try_build; then
+            echo "[+] Build succeeded"
+          else
+            echo "[!] Retrying with alternate iBoot patcher (-y 1 / -y 2)"
+            ALT='1'; grep -q -- '-y 1' build.log && ALT='2'
+            if try_build -y "$ALT"; then
+              echo "[+] Build succeeded with -y $ALT"
+            else
+              echo "Upstream build reported an error; aborting."
+              exit 1
+            fi
           fi
 
       - name: Verify outputs
