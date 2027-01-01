@@ -21,7 +21,9 @@ ACTIONS_REPO = os.path.join(ROOT, '.work', 'actions_repo')
 
 
 def gh(*args, check=True):
-    cmd = ['gh'] + list(args) + ['--repo', REPO]
+    cmd = ['gh'] + list(args)
+    if args and args[0] != 'api':
+        cmd += ['--repo', REPO]
     p = subprocess.run(cmd, capture_output=True, text=True)
     if check and p.returncode != 0:
         raise RuntimeError('gh %s failed: %s' % (' '.join(args), p.stderr.strip()))
@@ -31,7 +33,7 @@ def gh(*args, check=True):
 def artifacts_for_run(run_id):
     out = gh('api', 'repos/%s/actions/artifacts?per_page=100' % REPO,
              '--paginate',
-             '--jq', '.artifacts[] | select(.workflow_run.id == %s) | "\(.id) \(.name)"' % run_id)
+             '--jq', r'.artifacts[] | select(.workflow_run.id == %s) | "\(.id) \(.name)"' % run_id)
     result = []
     for line in out.splitlines():
         parts = line.split(' ', 1)
