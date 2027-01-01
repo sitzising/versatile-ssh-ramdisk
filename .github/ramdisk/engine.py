@@ -126,10 +126,10 @@ def cmd_plan(args):
 
     exact_pairs = set()
     if args.pairs:
-        for tok in args.pairs.split(","):
-            if ":" in tok:
-                pr, v = tok.rsplit(":", 1)
-                exact_pairs.add((pr.strip(), v.strip()))
+        # Product names themselves contain commas (iPad6,11), so parse pairs
+        # with a regex instead of splitting on comma.
+        for pr, v in re.findall(r"((?:iPhone|iPad|iPod)\d+,\d+):([0-9.]+)", args.pairs, re.I):
+            exact_pairs.add((pr, v))
         if not exact_pairs:
             raise SystemExit("Invalid --pairs: %r" % args.pairs)
         filt_products = filt_ios = filt_major = None
