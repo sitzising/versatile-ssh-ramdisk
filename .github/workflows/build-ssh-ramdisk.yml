@@ -175,7 +175,7 @@ jobs:
               "\t\techo '[+] Detaching APFS ramdisk ...'\n"
               "\t\thdiutil detach -force '/tmp/SSHRD' || true\n"
               "\t\techo '[+] Creating HFS+ ramdisk from staged contents ...'\n"
-              "\t\thdiutil create -size 210m -imagekey diskimage-class=CRawDiskImage -format UDZO -fs HFS+ -layout NONE -srcfolder '/tmp/SSHRD_stage' \"$temp_folder\"'/reassigned_ramdisk.dmg'\n"
+              "\t\thdiutil create -size 512m -imagekey diskimage-class=CRawDiskImage -format UDZO -fs HFS+ -layout NONE -srcfolder '/tmp/SSHRD_stage' \"$temp_folder\"'/reassigned_ramdisk.dmg'\n"
               "\t\techo '[+] Attaching HFS+ ramdisk ...'\n"
               "\t\thdiutil attach -mountpoint '/tmp/SSHRD' -owners off -nobrowse -noautoopen \"$temp_folder\"'/reassigned_ramdisk.dmg'"
           )
