@@ -22,7 +22,7 @@ ACTIONS_REPO = os.path.join(ROOT, '.work', 'actions_repo')
 
 def gh(*args, check=True):
     cmd = ['gh'] + list(args)
-    if args and args[0] != 'api':
+    if args and args[0] in ('run', 'release', 'workflow'):
         cmd += ['--repo', REPO]
     p = subprocess.run(cmd, capture_output=True, text=True)
     if check and p.returncode != 0:
@@ -160,7 +160,7 @@ def main():
             shutil.rmtree(dest)
         os.makedirs(dest)
         p = subprocess.run(['gh', 'run', 'download', args.run_id, '--repo', REPO,
-                            '-n', name, '-d', dest], capture_output=True, text=True)
+                            '-n', name, '-D', dest], capture_output=True, text=True)
         if p.returncode != 0:
             print('[%d/%d] download failed: %s: %s' % (idx, len(builds), name, p.stderr.strip()[:150]), flush=True)
             continue
