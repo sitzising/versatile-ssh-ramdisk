@@ -77,7 +77,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.count > 0
     runs-on: ${{ inputs.runner || 'macos-15-intel' }}
-    timeout-minutes: 60
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -150,6 +150,17 @@ jobs:
               assert old in s, 'upstream parser pattern not found in ' + p
               open(p, 'w', encoding='utf-8', newline='\n').write(s.replace(old, new, 1))
               print('Patched ' + p + ': select 3rd .dmg unconditionally (BSD wc -l padding bug)')
+          # macOS CI has no interactive DiskArbitration authorization:
+          # -copyuid root makes diskimages-helper hang while rebuilding the
+          # APFS ramdisk as HFS+. Follow iPh0ne4s/SSHRD_Script: -owners off,
+          # no ownership copy, and suppress Finder/autoopen prompts.
+          p = 'sshrd/sshrd_lite.sh'
+          s = open(p, encoding='utf-8').read()
+          s = s.replace("hdiutil attach -mountpoint '/tmp/SSHRD' ",
+                        "hdiutil attach -mountpoint '/tmp/SSHRD' -owners off -nobrowse -noautoopen ")
+          s = s.replace(' -copyuid root ', ' ')
+          open(p, 'w', encoding='utf-8', newline='\n').write(s)
+          print('Patched sshrd_lite.sh: hdiutil attach -owners off -nobrowse -noautoopen, dropped -copyuid root')
           PY
 
       - name: Build SSH Ramdisk (${{ matrix.product }} / iOS ${{ matrix.ios }})
